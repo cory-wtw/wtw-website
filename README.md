@@ -1,6 +1,6 @@
 # Worth Their Weight — Website
 
-Public website and transparency dashboard for Worth Their Weight, a Chattanooga, TN 501(c)(3) charity that connects veterans and their families to VA and community benefits. For VA claims, we show families how to file themselves, with an accredited VSO as the backup.
+Public website and transparency dashboard for Worth Their Weight, a Chattanooga, TN 501(c)(3) charity that connects veterans and their families to VA and community benefits. For VA claims, we point families to the VA's free guides so they can file themselves, with an accredited VSO as the backup.
 
 **Live site:** https://worththeirweight.org
 
