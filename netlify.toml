@@ -2,7 +2,7 @@
 #
 # Domain redirects: forward the wtwvets.org alias (apex + www) to the
 # canonical primary domain, worththeirweight.org. Path and query string are
-# preserved via :splat, so deep links like /carrytheweight redirect correctly.
+# preserved via :splat, so deep links redirect correctly.
 # force = true ensures the redirect wins even though the site is also served
 # at these aliases.
 
@@ -16,15 +16,6 @@
   from = "https://www.wtwvets.org/*"
   to = "https://worththeirweight.org/:splat"
   status = 301
-  force = true
-
-# Live impact numbers. The site calls /api/impact; Netlify fetches the totals
-# from the Roster's public feed (counts and sums only, no names) so the
-# browser never talks to the Roster directly.
-[[redirects]]
-  from = "/api/impact"
-  to = "https://roster.worththeirweight.org/api/public/impact"
-  status = 200
   force = true
 
 # The partner page (Nov 2026) and donate page (Dec 2026) were retired.
@@ -47,6 +38,33 @@
 [[redirects]]
   from = "/donate"
   to = "/care-packs/"
+  status = 301
+
+# Retired Dec 2026: the moving sale (ended Dec 2) and Carry the Weight 2026
+# (event was Sept 12). Old links land on the home page.
+[[redirects]]
+  from = "/sale/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/sale"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/carrytheweight/*"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/carrytheweight"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/thank-you-signup/*"
+  to = "/"
   status = 301
 
 # Image assets were renamed to kebab-case (Nov 2026). Keep the old
@@ -74,8 +92,8 @@
 
 # Security headers for every path. The CSP is built from what the pages
 # actually load: our own scripts, styles and images, Google Fonts, and the
-# Zeffy leaderboard/thermometer iframes on /carrytheweight, and the Google
-# Calendar booking iframe on /meet. /api/impact is same-origin via the proxy above. Inline <style> blocks and style=""
+# The Google
+# Calendar booking iframe on /meet. Inline <style> blocks and style=""
 # attributes exist on every page, so style-src keeps 'unsafe-inline'. There
 # are no inline scripts (JSON-LD data blocks don't execute and are exempt).
 [[headers]]
