@@ -34,7 +34,7 @@
     .give-note { font-size: 0.95rem; }
     .give-goal { display: grid; gap: 0.5rem; }
     .give-goal strong { color: var(--gold-light); font-size: 1.3rem; }
-    .give-bar { height: 10px; border-radius: 999px; background: rgb(243 243 230 / 0.15); overflow: hidden; }
+    .give-bar { height: 10px; border-radius: 0; background: rgb(243 243 230 / 0.15); overflow: hidden; }
     .give-bar span { display: block; height: 100%; background: var(--gold); border-radius: inherit; }
     .give-impact { list-style: none; display: grid; gap: 0.5rem; font-size: 0.98rem; }
     .give-impact strong { color: var(--gold-light); }
@@ -51,8 +51,8 @@
     .split { display: grid; gap: clamp(2rem, 5vw, 4rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
     .goal-card { display: grid; gap: 1.1rem; }
     .goal-row { display: flex; justify-content: space-between; gap: 1rem; }
-    .goal-track { position: relative; height: 14px; border-radius: 999px; background: var(--sand); overflow: visible; }
-    .goal-fill { height: 100%; width: 0; border-radius: 999px; background: var(--gold); transition: width 1s ease; }
+    .goal-track { position: relative; height: 14px; border-radius: 0; background: var(--sand); overflow: visible; }
+    .goal-fill { height: 100%; width: 0; border-radius: 0; background: var(--gold); transition: width 1s ease; }
     .goal-mark { position: absolute; top: -5px; bottom: -5px; left: 99%; width: 3px; border-radius: 2px; background: var(--ink); }
     .signup .form { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: end; }
   </style>

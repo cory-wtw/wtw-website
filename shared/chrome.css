@@ -58,7 +58,7 @@ a:hover { color: var(--ink); }
 
 .skip-link {
   position: absolute; left: 1rem; top: 1rem; transform: translateY(-200%); z-index: 200;
-  background: var(--ink); color: var(--page); padding: 0.6rem 1rem; border-radius: 10px;
+  background: var(--ink); color: var(--page); padding: 0.6rem 1rem; border-radius: 3px;
   font-weight: 700; text-decoration: none;
 }
 .skip-link:focus { transform: none; }
@@ -78,8 +78,8 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
 }
 .pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
-  background: var(--gold-wash); color: var(--gold-text);
-  font-size: 0.85rem; font-weight: 700; padding: 0.35rem 0.85rem; border-radius: 999px;
+  background: var(--card); color: var(--ink); border: 2px solid var(--ink);
+  font: 400 0.95rem var(--type); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 3px;
 }
 .muted { color: var(--muted); }
 .fine { font-size: 0.95rem; color: var(--muted); }
@@ -147,8 +147,8 @@ a.card:hover { transform: translateY(-2px); border-color: var(--gold); color: in
 a.card.card--ink, a.card.card--ink:hover { color: var(--cream); }
 
 .icon-tile {
-  width: 44px; height: 44px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
-  background: var(--gold-wash); color: var(--gold-text); margin-bottom: 0.9rem; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 3px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--card); color: var(--olive); border: 2px solid var(--olive); margin-bottom: 0.9rem; flex-shrink: 0;
 }
 .icon-tile svg { width: 22px; height: 22px; }
 
@@ -171,7 +171,7 @@ a.card.card--ink, a.card.card--ink:hover { color: var(--cream); }
 .step p { color: var(--muted); margin-top: 0.25rem; }
 
 /* ---------- Quote ---------- */
-.quote { font-family: var(--serif); font-size: clamp(1.35rem, 3.4vw, 1.9rem); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; }
+.quote { font-family: var(--type); font-size: clamp(1.35rem, 3.4vw, 1.9rem); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; }
 .quote-by { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
 
 /* ---------- Forms ---------- */
@@ -179,8 +179,8 @@ a.card.card--ink, a.card.card--ink:hover { color: var(--cream); }
 .field label, .field legend { font-size: 0.95rem; font-weight: 700; }
 .req { color: var(--deep-gold); }
 input[type="text"], input[type="email"], input[type="tel"], input[type="url"], select, textarea {
-  width: 100%; min-height: 52px; padding: 0.75rem 1rem; border-radius: 12px;
-  border: 1px solid #d8d0b6; background: var(--card); color: var(--ink);
+  width: 100%; min-height: 52px; padding: 0.75rem 1rem; border-radius: 3px;
+  border: 2px solid var(--ink); background: var(--card); color: var(--ink);
   font: 400 1rem/1.4 var(--font);
 }
 textarea { min-height: 130px; resize: vertical; }
@@ -222,12 +222,12 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
 .brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink); min-width: 0; }
-.brand-mark { width: 38px; height: 38px; border-radius: 11px; background: var(--ink); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.brand-mark { width: 38px; height: 38px; border-radius: 3px; background: var(--ink); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .brand-mark img { width: 24px; height: auto; }
 .brand-name { font-family: var(--type); font-weight: 400; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .brand:hover { color: var(--ink); }
 .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
-.nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1rem; border-radius: 14px; color: var(--ink); font-weight: 700; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
+.nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1rem; border-radius: 3px; color: var(--ink); font-weight: 700; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
 .nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { background: var(--sand); color: var(--ink); }
 .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
 .nav-donate { color: var(--muted) !important; font-weight: 600 !important; }
@@ -252,7 +252,7 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
   }
   .nav-menu.open { display: flex; }
   .nav-links { flex-direction: column; align-items: stretch; gap: 0.25rem; }
-  .nav-links a:not(.btn) { min-height: 64px; font-size: 1.3rem; padding: 0 1rem; border-radius: 14px; }
+  .nav-links a:not(.btn) { min-height: 64px; font-size: 1.3rem; padding: 0 1rem; border-radius: 3px; }
   .nav-menu .btn { width: 100%; min-height: 64px; font-size: 1.3rem; }
 }
 
