@@ -54,7 +54,7 @@ img { max-width: 100%; height: auto; display: block; }
 [hidden] { display: none !important; }
 a { color: var(--gold-text); text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
-:focus-visible { outline: 3px solid var(--deep-gold); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--deep-gold); outline-offset: 3px; border-radius: 3px; }
 
 .skip-link {
   position: absolute; left: 1rem; top: 1rem; transform: translateY(-200%); z-index: 200;
@@ -171,7 +171,7 @@ a.card.card--ink, a.card.card--ink:hover { color: var(--cream); }
 .step p { color: var(--muted); margin-top: 0.25rem; }
 
 /* ---------- Quote ---------- */
-.quote { font-family: var(--type); font-size: clamp(1.35rem, 3.4vw, 1.9rem); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; }
+.quote { font-family: var(--font); font-size: clamp(1.35rem, 3.4vw, 1.9rem); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; }
 .quote-by { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
 
 /* ---------- Forms ---------- */
