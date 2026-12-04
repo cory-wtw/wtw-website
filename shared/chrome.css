@@ -73,16 +73,16 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
 .lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: var(--muted); max-width: 38rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-family: var(--type); font-size: 0.95rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--type); font-size: 1rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--olive);
 }
 .pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
   background: var(--card); color: var(--ink); border: 2px solid var(--ink);
-  font: 400 0.95rem var(--type); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 3px;
+  font: 400 1rem var(--type); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 3px;
 }
 .muted { color: var(--muted); }
-.fine { font-size: 0.95rem; color: var(--muted); }
+.fine { font-size: 1rem; color: var(--muted); }
 .prose p + p { margin-top: 1rem; }
 .prose { max-width: 40rem; }
 
@@ -172,11 +172,11 @@ a.card.card--ink, a.card.card--ink:hover { color: var(--cream); }
 
 /* ---------- Quote ---------- */
 .quote { font-family: var(--font); font-size: clamp(1.35rem, 3.4vw, 1.9rem); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; }
-.quote-by { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
+.quote-by { margin-top: 1rem; font-size: 1rem; color: var(--muted); }
 
 /* ---------- Forms ---------- */
 .field { display: grid; gap: 0.4rem; min-width: 0; border: 0; }
-.field label, .field legend { font-size: 0.95rem; font-weight: 700; }
+.field label, .field legend { font-size: 1rem; font-weight: 700; }
 .req { color: var(--deep-gold); }
 input[type="text"], input[type="email"], input[type="tel"], input[type="url"], select, textarea {
   width: 100%; min-height: 52px; padding: 0.75rem 1rem; border-radius: 3px;
@@ -190,7 +190,7 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 .form { display: grid; gap: 1.1rem; }
 .form-row { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-status { font-size: 0.95rem; min-height: 1.4em; }
+.form-status { font-size: 1rem; min-height: 1.4em; }
 .form-status.error { color: #a32d2d; }
 
 /* ---------- FAQ ---------- */
@@ -205,13 +205,12 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 .faq details[open] summary::after { content: "–"; }
 .faq details > div, .faq details > p { padding-bottom: 1.2rem; color: var(--muted); }
 
-/* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Sections marked .reveal used to fade in. They now just show, so nothing
+   is ever hidden if a script fails or a reader has weak eyes. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -291,7 +290,7 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 .footer-brand .brand { color: var(--ink); }
 .footer-brand .brand-name { white-space: normal; line-height: 1.2; }
 .footer-brand p { margin-top: 0.8rem; color: var(--ink); font-size: 1.05rem; font-weight: 600; max-width: 22rem; }
-.footer-col h4 { font-family: var(--type); font-weight: 400; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7f1f1a; margin-bottom: 0.6rem; border-bottom: 2px solid #7f1f1a; padding-bottom: 0.25rem; max-width: 16rem; }
+.footer-col h2 { font-family: var(--type); font-weight: 400; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7f1f1a; margin-bottom: 0.6rem; border-bottom: 2px solid #7f1f1a; padding-bottom: 0.25rem; max-width: 16rem; }
 .footer-col ul { list-style: none; display: grid; gap: 0.1rem; }
 .footer-col a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-size: 1.1rem; }
 .footer-col a:hover { color: #7f1f1a; }
