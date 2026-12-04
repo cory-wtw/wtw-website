@@ -92,8 +92,7 @@
 
 # Security headers for every path. The CSP is built from what the pages
 # actually load: our own scripts, styles and images, Google Fonts, and the
-# The Google
-# Calendar booking iframe on /meet. Inline <style> blocks and style=""
+# Google Calendar booking iframe on /meet. Inline <style> blocks and style=""
 # attributes exist on every page, so style-src keeps 'unsafe-inline'. There
 # are no inline scripts (JSON-LD data blocks don't execute and are exempt).
 [[headers]]
