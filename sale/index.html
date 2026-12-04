@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="/shared/chrome.css" />
   <style>
     .items { display: grid; gap: 2rem; }
-    .item { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
     .item-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #F3F3E6; }
     .item-body { padding: 1.25rem 1.5rem 1.5rem; display: grid; gap: 0.6rem; }
     .item-body h2 { margin: 0; font-size: 1.6rem; line-height: 1.15; }
@@ -30,9 +30,9 @@
     .item-body ul { margin: 0; padding-left: 1.2rem; }
     .item-body li { margin-top: 0.3rem; }
     .more-photos { margin-top: 0.4rem; }
-    .more-photos summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; padding: 0.9rem 1rem; border: 2px solid var(--line); border-radius: 10px; min-height: 56px; display: flex; align-items: center; }
+    .more-photos summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; padding: 0.9rem 1rem; border: 2px solid var(--line); border-radius: 3px; min-height: 56px; display: flex; align-items: center; }
     .more-photos[open] summary { margin-bottom: 0.75rem; }
-    .more-photos img { width: 100%; height: auto; display: block; border-radius: 10px; margin-top: 0.6rem; background: #F3F3E6; }
+    .more-photos img { width: 100%; height: auto; display: block; border-radius: 3px; margin-top: 0.6rem; background: #F3F3E6; }
     @media (min-width: 900px) { .items { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
