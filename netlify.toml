@@ -27,16 +27,26 @@
   status = 200
   force = true
 
-# The partner page was retired (Nov 2026). Sponsors call us; old links go
-# to the donate page, which says so.
+# The partner page (Nov 2026) and donate page (Dec 2026) were retired.
+# Giving now happens through "Fund a pack" on the care packs page.
 [[redirects]]
   from = "/partner/*"
-  to = "/donate/"
+  to = "/care-packs/"
   status = 301
 
 [[redirects]]
   from = "/partner"
-  to = "/donate/"
+  to = "/care-packs/"
+  status = 301
+
+[[redirects]]
+  from = "/donate/*"
+  to = "/care-packs/"
+  status = 301
+
+[[redirects]]
+  from = "/donate"
+  to = "/care-packs/"
   status = 301
 
 # Image assets were renamed to kebab-case (Nov 2026). Keep the old
