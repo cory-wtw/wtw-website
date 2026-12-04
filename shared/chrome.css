@@ -15,7 +15,7 @@
   --card: #fbf6e4;
   --sand: #e1cd97;
   --line: #b9a574;
-  --stamp: #9e2b25;
+  --stamp: #8e2420;
   --olive: #4b5320;
   --gold: #d2a63c;
   --gold-light: #eecd5c;
@@ -28,7 +28,7 @@
   --radius-sm: 3px;
   --shadow: 3px 4px 0 #b9a574;
   --hard-shadow: 4px 5px 0 #1d1912;
-  --wrap: 1120px;
+  --wrap: 820px;
   --gutter: max(20px, env(safe-area-inset-left, 0px));
   --font: "Source Sans 3", "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -41,7 +41,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
 
 body {
-  background: radial-gradient(ellipse at 50% 30%, #eadbb2 55%, #d6bf86 100%) fixed, var(--page);
+  background: radial-gradient(ellipse at 50% 30%, #eadbb2 55%, #dcc790 100%) fixed, var(--page);
   color: var(--ink);
   font-family: var(--font);
   font-size: 20px;
@@ -73,16 +73,16 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; line-height: 1.25; }
 .lead { font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: var(--muted); max-width: 38rem; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
-  font-family: var(--type); font-size: 0.95rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+  font-family: var(--type); font-size: 1rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--olive);
 }
 .pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
   background: var(--card); color: var(--ink); border: 2px solid var(--ink);
-  font: 400 0.95rem var(--type); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 3px;
+  font: 400 1rem var(--type); letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.8rem; border-radius: 3px;
 }
 .muted { color: var(--muted); }
-.fine { font-size: 0.95rem; color: var(--muted); }
+.fine { font-size: 1rem; color: var(--muted); }
 .prose p + p { margin-top: 1rem; }
 .prose { max-width: 40rem; }
 
@@ -172,11 +172,11 @@ a.card.card--ink, a.card.card--ink:hover { color: var(--cream); }
 
 /* ---------- Quote ---------- */
 .quote { font-family: var(--font); font-size: clamp(1.35rem, 3.4vw, 1.9rem); line-height: 1.35; letter-spacing: -0.01em; font-weight: 500; }
-.quote-by { margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
+.quote-by { margin-top: 1rem; font-size: 1rem; color: var(--muted); }
 
 /* ---------- Forms ---------- */
 .field { display: grid; gap: 0.4rem; min-width: 0; border: 0; }
-.field label, .field legend { font-size: 0.95rem; font-weight: 700; }
+.field label, .field legend { font-size: 1rem; font-weight: 700; }
 .req { color: var(--deep-gold); }
 input[type="text"], input[type="email"], input[type="tel"], input[type="url"], select, textarea {
   width: 100%; min-height: 52px; padding: 0.75rem 1rem; border-radius: 3px;
@@ -190,7 +190,7 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 .form { display: grid; gap: 1.1rem; }
 .form-row { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form-status { font-size: 0.95rem; min-height: 1.4em; }
+.form-status { font-size: 1rem; min-height: 1.4em; }
 .form-status.error { color: #a32d2d; }
 
 /* ---------- FAQ ---------- */
@@ -205,13 +205,12 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 .faq details[open] summary::after { content: "–"; }
 .faq details > div, .faq details > p { padding-bottom: 1.2rem; color: var(--muted); }
 
-/* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Sections marked .reveal used to fade in. They now just show, so nothing
+   is ever hidden if a script fails or a reader has weak eyes. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -220,17 +219,17 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
   border-bottom: 3px dashed var(--olive);
   padding-top: env(safe-area-inset-top, 0px);
 }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
-.brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--ink); min-width: 0; }
+.site-header .wrap { max-width: 1280px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
+.brand { display: inline-flex; align-items: center; min-height: 48px; gap: 0.65rem; text-decoration: none; color: var(--ink); min-width: 0; }
 .brand-mark { width: 38px; height: 38px; border-radius: 3px; background: var(--ink); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .brand-mark img { width: 24px; height: auto; }
 .brand-name { font-family: var(--type); font-weight: 400; font-size: 1.1rem; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .brand:hover { color: var(--ink); }
 .nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
-.nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 52px; padding: 0 1rem; border-radius: 3px; color: var(--ink); font-weight: 700; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
-.nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { background: var(--sand); color: var(--ink); }
+.nav-links a:not(.btn) { display: inline-flex; align-items: center; min-height: 52px; padding: 0 0.8rem; border-radius: 3px; color: var(--ink); font-weight: 700; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
+.nav-links a:not(.btn):hover { background: var(--sand); color: var(--ink); }
+.nav-links a[aria-current="page"] { background: var(--card); color: var(--ink); box-shadow: inset 0 -4px 0 var(--ink); }
 .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
-.nav-donate { color: var(--muted) !important; font-weight: 600 !important; }
 .nav-toggle { display: none; gap: 0.4rem; min-height: 52px; padding: 0 1rem; font: 700 1.1rem var(--font); border-radius: 3px; border: 3px solid var(--ink); background: var(--card); align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
 .nav-toggle svg { width: 22px; height: 22px; }
 .nav-menu { display: flex; align-items: center; gap: 1rem; }
@@ -243,17 +242,28 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
   .brand-name { white-space: normal; line-height: 1.15; }
 }
 .nav-call { white-space: nowrap; }
-@media (max-width: 980px) {
+/* Tablets and small laptops: the full menu stays visible on a second row. */
+@media (min-width: 701px) and (max-width: 1239px) {
+  .site-header .wrap { flex-wrap: wrap; row-gap: 0; padding-block: 0.4rem; }
+  .nav-menu { display: contents; }
+  .nav-call { order: 2; margin-left: auto; }
+  .nav-links { order: 3; flex: 1 1 100%; flex-wrap: wrap; justify-content: space-between; }
+  html { scroll-padding-top: 9rem; }
+}
+/* Phones: the menu opens from the Menu button. */
+@media (max-width: 700px) {
   .nav-toggle { display: inline-flex; }
   .nav-menu {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
-    background: var(--page); border-bottom: 1px solid var(--line); box-shadow: 0 20px 30px -20px rgb(29 25 18 / 0.25);
-    padding: 0.75rem var(--gutter) 1.25rem; flex-direction: column; align-items: stretch;
+    background: var(--card); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); box-shadow: 0 10px 0 rgb(29 25 18 / 0.3);
+    padding: 0.5rem var(--gutter) 0.75rem; flex-direction: column; align-items: stretch;
   }
   .nav-menu.open { display: flex; }
-  .nav-links { flex-direction: column; align-items: stretch; gap: 0.25rem; }
-  .nav-links a:not(.btn) { min-height: 64px; font-size: 1.3rem; padding: 0 1rem; border-radius: 3px; }
-  .nav-menu .btn { width: 100%; min-height: 64px; font-size: 1.3rem; }
+  .nav-links { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-links li + li { border-top: 1px dashed var(--line); }
+  .nav-links a:not(.btn) { min-height: 64px; font-size: 1.3rem; padding: 0 0.5rem; border-radius: 0; }
+  /* The sticky Call bar is already on screen on phones. */
+  .nav-menu .nav-call { display: none; }
 }
 
 /* ---------- Sticky phone CTA ---------- */
@@ -276,10 +286,11 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 /* ---------- Footer ---------- */
 /* The back of the file folder: kraft paper, typewriter labels. */
 .site-footer { background: #cdb57a; color: var(--ink); border-top: 3px dashed var(--olive); padding-block: 2.75rem 2.25rem; }
-.footer-top { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.footer-top { display: grid; gap: 1.75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 .footer-brand .brand { color: var(--ink); }
+.footer-brand .brand-name { white-space: normal; line-height: 1.2; }
 .footer-brand p { margin-top: 0.8rem; color: var(--ink); font-size: 1.05rem; font-weight: 600; max-width: 22rem; }
-.footer-col h4 { font-family: var(--type); font-weight: 400; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7f1f1a; margin-bottom: 0.6rem; border-bottom: 2px solid #7f1f1a; padding-bottom: 0.25rem; max-width: 16rem; }
+.footer-col h2 { font-family: var(--type); font-weight: 400; font-size: 1rem; letter-spacing: 0.12em; text-transform: uppercase; color: #7f1f1a; margin-bottom: 0.6rem; border-bottom: 2px solid #7f1f1a; padding-bottom: 0.25rem; max-width: 16rem; }
 .footer-col ul { list-style: none; display: grid; gap: 0.1rem; }
 .footer-col a { display: inline-flex; min-height: 44px; align-items: center; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; font-size: 1.1rem; }
 .footer-col a:hover { color: #7f1f1a; }
@@ -291,3 +302,6 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 /* ---------- Analog details ---------- */
 /* A plain box for trust and safety lines: always plain type, never small. */
 .trust { background: var(--card); border: 2px solid var(--olive); border-radius: 3px; padding: 1rem 1.15rem; font-size: 1.1rem; line-height: 1.5; color: var(--ink); text-align: left; }
+
+/* Inline phone and email links: a taller tap area without moving the text. */
+main a[href^="tel:"]:not(.btn), main a[href^="mailto:"]:not(.btn) { padding-block: 0.6rem; }

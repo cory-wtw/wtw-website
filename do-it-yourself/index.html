@@ -39,7 +39,7 @@
     .numbers td span { display: block; font-size: 1.15rem; color: var(--ink); font-weight: 400; }
     .numbers td:last-child { text-align: right; font-weight: 800; white-space: nowrap; padding-left: 1rem; }
     .numbers a { color: var(--ink); }
-    @media (max-width: 420px) { .numbers td:last-child { white-space: normal; } }
+    @media (max-width: 420px) { .numbers td { display: block; border-bottom: 0; padding-bottom: 0; } .numbers td:last-child { text-align: left; padding: 0.15rem 0 0.7rem; border-bottom: 1px solid var(--line); } .numbers tr:last-child td:last-child { border-bottom: 0; } }
     .help { margin-top: 2rem; text-align: center; }
     .help .big { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; margin: 0.25rem 0; }
     .help .big a { color: var(--ink); }

@@ -38,16 +38,19 @@
     var toggle = document.querySelector('.nav-toggle');
     var menu = document.getElementById('nav-menu');
     if (!toggle || !menu) return;
+    var label = toggle.querySelector('span');
 
     function closeMenu() {
       menu.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open menu');
+      if (label) label.textContent = 'Menu';
     }
     function openMenu() {
       menu.classList.add('open');
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', 'Close menu');
+      if (label) label.textContent = 'Close';
     }
 
     toggle.addEventListener('click', function () {
