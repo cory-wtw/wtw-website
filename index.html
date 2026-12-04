@@ -68,14 +68,10 @@
     .home .row { justify-content: center; width: min(100%, 26rem); }
     .home .row .btn { flex: 1 1 100%; }
     .home-expect { font-size: clamp(1.15rem, 3.5vw, 1.35rem); color: var(--ink); max-width: 30rem; }
-    .home-family { font-size: clamp(1.25rem, 4vw, 1.5rem); font-weight: 700; color: var(--ink); max-width: 30rem; }
-    .home-email { font-size: 1.15rem; }
-    .home-email a { font-weight: 700; }
     .home .trust { max-width: 26rem; }
     .home-crisis { flex-direction: column; gap: 0.2rem; width: min(100%, 26rem); font-weight: 600; font-size: 1.1rem; box-shadow: 4px 5px 0 var(--stamp); }
     .home-crisis strong { color: var(--gold-light); font-size: 1.5rem; }
     .home-crisis small { font: 400 1rem var(--type); letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); }
-    .home-support { display: inline-flex; align-items: center; min-height: 48px; font-size: 1.15rem; font-weight: 600; color: var(--ink); }
   </style>
 </head>
 <body>
@@ -85,20 +81,17 @@
   <main>
     <section id="help" class="hero">
       <div class="wrap home">
-        <h1>Veteran? Call us.<br/><span class="accent">It's free.</span></h1>
+        <h1>Veteran or family? Call us.<br/><span class="accent">It's free.</span></h1>
         <p class="lead">We find the right help and give you a real name to call.</p>
-        <p class="home-family">Did a veteran in your family pass away? You can call too.</p>
         <a href="tel:8339898387" class="btn home-call"><span class="home-call-label">Tap to call</span><span class="home-call-num">833-989-8387</span><small>833-WTW-VETS</small></a>
         <a href="sms:8339898387" class="btn btn--line home-text">Tap to text us</a>
-        <p class="home-expect">Leave your name and number, and we'll call you back within two business days.</p>
-        <p class="home-email">Not on a phone? Email us at <a href="mailto:help@wtwvets.org">help@wtwvets.org</a></p>
+        <a href="mailto:help@wtwvets.org?subject=I%20need%20help" class="btn btn--line home-text"><span>On an iPad or computer?<br/>Email us</span></a>
+        <p class="home-expect">Leave a message. A real person calls you back within two business days.</p>
         <p class="trust">A 501(c)(3) charity based in Chattanooga, TN. <strong>We are not the VA.</strong> We never ask for your bank account, Social Security number or VA password.</p>
-        <div class="row" id="care-packs">
+        <div class="row">
           <a href="/how-it-works/" class="btn btn--line">How it works</a>
-          <a href="/do-it-yourself/" class="btn btn--line">File a claim yourself</a>
         </div>
         <a href="tel:988" class="btn btn--ink home-crisis"><span>If you or someone you love is in crisis, dial <strong>988</strong>, then press <strong>1</strong>.</span><small>Tap to call 988</small></a>
-        <a href="/care-packs/" class="home-support">Support our work: care packs</a>
       </div>
     </section>
   </main>
