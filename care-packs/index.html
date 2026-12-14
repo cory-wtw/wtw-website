@@ -20,7 +20,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/public/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;1,8..60,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/shared/chrome.css" />
   <style>
     .pack-costs { list-style: none; margin-top: 1rem; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); padding: 0.5rem 1.15rem; max-width: 30rem; }
@@ -39,6 +39,11 @@
     .postcard-small { font-size: 0.9rem; font-weight: 600; }
     .postcard-note { font-size: 0.95rem; font-weight: 700; }
     .postcard-pass { border-top: 2px solid #1D1912; padding-top: 8px; font-size: 0.95rem; font-weight: 700; }
+    .goal-card { display: grid; gap: 1.1rem; }
+    .goal-row { display: flex; justify-content: space-between; gap: 1rem; }
+    .goal-track { position: relative; height: 14px; border-radius: 999px; background: var(--sand); overflow: visible; }
+    .goal-fill { height: 100%; width: 0; border-radius: 999px; background: var(--gold); transition: width 1s ease; }
+    .goal-mark { position: absolute; top: -5px; bottom: -5px; left: 99%; width: 3px; border-radius: 2px; background: var(--ink); }
   </style>
 </head>
 <body>
@@ -108,6 +113,27 @@
       </div>
     </section>
 
+    <section id="transparency" class="section" data-impact-ready="recent.programPct" hidden>
+      <div class="wrap split">
+        <div class="section-head">
+          <span class="eyebrow">Open books</span>
+          <h2>Where your money goes, live from our books.</h2>
+          <p class="lead">We'd rather show you exactly where we are than make a promise you can't check.</p>
+        </div>
+        <div class="card goal-card">
+          <div class="goal-row">
+            <div class="stat"><span class="stat-label">Our goal</span><span class="stat-value">99%</span></div>
+            <div class="stat" style="text-align: right;"><span class="stat-label">Where we are</span><span class="stat-value accent"><span data-impact="recent.programPct" data-format="dec1">0</span>%</span></div>
+          </div>
+          <div class="goal-track" role="img" aria-label="Share of spending that went to programs, compared with our 99 percent goal">
+            <div class="goal-fill" data-impact-bar="recent.programPct"></div>
+            <span class="goal-mark" aria-hidden="true"></span>
+          </div>
+          <p class="fine">Share of spending that went straight to finding and helping veterans over the last 6 months (<span data-impact-range="recent"></span>). The rest covered things like insurance, filing fees, and accounting.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section section--sand">
       <div class="wrap">
         <div class="section-head reveal">
@@ -137,5 +163,6 @@
 
   <div data-include="footer"></div>
   <script src="/shared/include.js"></script>
+  <script src="/shared/impact.js"></script>
 </body>
 </html>
