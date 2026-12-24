@@ -35,7 +35,8 @@
     .goal-big .stat-value { font-size: clamp(3.5rem, 16vw, 5rem); line-height: 1; }
     .goal-big p { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; max-width: 16ch; }
     .cents-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; }
-    .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; flex: 0 1 260px; min-width: 200px; }
+    .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; flex: 1 1 240px; max-width: 320px; }
+    @media (max-width: 640px) { .cents { flex-basis: 100%; max-width: none; } }
     .cents span { aspect-ratio: 1; border-radius: 3px; background: var(--sand); border: 2px solid #b9ae8c; }
     .cents span.on { background: #bb8525; border-color: #bb8525; }
     .cents span.goal { background: var(--sand); border: 2px dashed var(--ink); }
