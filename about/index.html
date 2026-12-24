@@ -26,10 +26,9 @@
     .about h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.5rem; }
     .about p, .about li { font-size: 1.15rem; }
     .about ul { list-style: none; display: grid; gap: 0.4rem; }
-    .about .card ul li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px dashed var(--line); padding: 0.4rem 0; }
-    .about .card ul li:last-child { border-bottom: 0; }
-    .about .card ul li span:last-child { color: var(--muted); }
-    .about-nums { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+    .about .card .plain-list li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px dashed var(--line); padding: 0.4rem 0; }
+    .about .card .plain-list li:last-child { border-bottom: 0; }
+    .about .card .plain-list li span:last-child { color: var(--muted); }
     .goal-card { display: grid; gap: 1.1rem; }
     .goal-card h2 { margin-bottom: 0; }
     .goal-big { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
@@ -40,12 +39,20 @@
     .cents span.on { background: #bb8525; border-color: #bb8525; }
     .cents span.goal { background: var(--sand); border: 2px dashed var(--ink); }
     .cents-key { list-style: none; display: grid; gap: 0.5rem; font-size: 1.1rem; }
-    .about .card .cents-key li { display: flex; justify-content: flex-start; flex-wrap: nowrap; align-items: center; gap: 0.6rem; border-bottom: 0; padding: 0; }
+    .cents-key li { display: flex; align-items: center; gap: 0.6rem; }
     .cents-key i { width: 1.1rem; height: 1.1rem; border-radius: 3px; flex: none; }
     .cents-key .k-on { background: #bb8525; }
     .cents-key .k-goal { background: var(--sand); border: 2px dashed var(--ink); }
     .cents-key .k-rest { background: var(--sand); border: 2px solid #b9ae8c; }
-    .split-line { margin: 0; font-size: 1.2rem; }
+    .about .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badges li { background: var(--gold-wash); color: var(--gold-text); font-weight: 800; font-size: 1.05rem; padding: 0.45rem 0.9rem; border-radius: 999px; }
+    .funnel { display: grid; gap: 1.1rem; margin-top: 0.75rem; }
+    .funnel-label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .funnel-label strong { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .funnel-track { height: 22px; border-radius: 6px; background: var(--sand); border: 1px solid #b9ae8c; overflow: hidden; }
+    .funnel-fill { height: 100%; background: #bb8525; transition: width 1s ease; }
+    .packs { display: flex; align-items: baseline; gap: 0.6rem; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px dashed var(--line); font-size: 1.15rem; font-weight: 600; }
+    .packs strong { font-size: 1.9rem; font-weight: 800; }
   </style>
 </head>
 <body>
@@ -58,57 +65,73 @@
         <div>
           <span class="pill">About</span>
           <h1>Who we are</h1>
+          <p class="lead" style="color: var(--ink);">We find veterans the system missed and connect them and their families to the right help. Founded by an Army veteran in Chattanooga, TN.</p>
         </div>
-        <p class="lead" style="color: var(--ink);">Worth Their Weight was founded by an Army veteran in Chattanooga, TN. We find veterans the system missed and connect them and their families to the right help, by name. Free, always.</p>
-        <p>We're volunteer-led. Our executive director and board take no pay, so more of every dollar reaches veterans.</p>
 
-        <div>
+        <ul class="badges" role="list">
+          <li>Free, always</li>
+          <li>Volunteer-led</li>
+          <li>501(c)(3) charity</li>
+        </ul>
+
+        <div class="card">
           <h2>So far</h2>
-          <p class="fine" style="margin-bottom: 0.75rem;">Veteran numbers update live from our records.</p>
-          <div class="about-nums">
-            <div class="card stat"><span class="stat-value" data-impact="veteransFound">26</span><span class="stat-label">veterans and families reached</span></div>
-            <div class="card stat"><span class="stat-value" data-impact="veteransConnected">16</span><span class="stat-label">connected to help</span></div>
-            <div class="card stat"><span class="stat-value">9</span><span class="stat-label">care packs handed out (counting since Dec 2)</span></div>
+          <div class="funnel">
+            <div class="funnel-row">
+              <div class="funnel-label"><span>Veterans and families found</span><strong data-impact="veteransFound">26</strong></div>
+              <div class="funnel-track"><div class="funnel-fill" style="width: 100%;"></div></div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label"><span>Connected to help</span><strong data-impact="veteransConnected">16</strong></div>
+              <div class="funnel-track"><div class="funnel-fill" style="width: 62%;" data-impact-bar="veteransConnected" data-impact-bar-max-key="veteransFound"></div></div>
+            </div>
+            <div class="funnel-row">
+              <div class="funnel-label"><span>Wins, like rides, phones and benefits</span><strong data-impact="wins">15</strong></div>
+              <div class="funnel-track"><div class="funnel-fill" style="width: 58%;" data-impact-bar="wins" data-impact-bar-max-key="veteransFound"></div></div>
+            </div>
+          </div>
+          <div class="packs" aria-label="9 care packs handed out">
+            <strong>9</strong><span>care packs handed out since Dec 2</span>
           </div>
         </div>
 
         <div class="card goal-card" id="open-books" data-impact-ready="recent.programPct" hidden>
           <h2>Where the money goes</h2>
-          <p style="margin: 0;">Live from our books. We'd rather show you where we really are than make a promise you can't check.</p>
           <div class="goal-big">
             <span class="stat-value accent" data-impact="recent.programPct" data-format="cents">0¢</span>
             <p>of every dollar went to finding and helping veterans.</p>
           </div>
           <div class="cents" role="img" data-impact-grid="recent.programPct" data-impact-grid-goal="95" aria-label="Share of every dollar that went to finding and helping veterans, compared with our 95 cent goal"></div>
           <ul class="cents-key">
-            <li><i class="k-on" aria-hidden="true"></i>Went to veterans</li>
-            <li><i class="k-rest" aria-hidden="true"></i>Insurance, filing fees and accounting</li>
-            <li data-impact-grid-togo><i class="k-goal" aria-hidden="true"></i>Overhead we're cutting to reach our goal of 95¢</li>
+            <li><i class="k-on" aria-hidden="true"></i><span><strong data-impact-split="recent" data-part="program">$0</strong> finding and helping veterans</span></li>
+            <li><i class="k-rest" aria-hidden="true"></i><span><strong data-impact-split="recent" data-part="other">$0</strong> insurance, filing fees and accounting</span></li>
+            <li data-impact-grid-togo><i class="k-goal" aria-hidden="true"></i><span>Overhead we're cutting to reach 95¢</span></li>
           </ul>
-          <p class="split-line" data-impact-box><strong data-impact-split="recent" data-part="program">$0</strong> went to veterans and <strong data-impact-split="recent" data-part="other">$0</strong> to other costs.</p>
-          <p class="fine">Each square is one cent of every dollar we spent over the last 6 months (<span data-impact-range="recent"></span>).</p>
-          <p class="fine">For comparison, <a href="https://www.charitywatch.org/our-charity-rating-process" target="_blank" rel="noopener">CharityWatch</a>, a charity watchdog, looks for at least 75% going to programs, among other tests, before it calls a charity highly efficient. CharityWatch has not rated us.</p>
+          <p class="fine">Live from our books, last 6 months (<span data-impact-range="recent"></span>). Our executive director and board take no pay. <a href="https://www.charitywatch.org/our-charity-rating-process" target="_blank" rel="noopener">CharityWatch</a> looks for at least 75%. It has not rated us.</p>
         </div>
 
         <div class="card">
           <h2>Our board</h2>
-          <ul role="list">
+          <ul role="list" class="plain-list">
+            <li><span>Cory G.</span><span>Executive Director</span></li>
             <li><span>Barry Lewis Gold</span><span>Chair</span></li>
             <li><span>Col. (Ret.) James Crocker III</span><span>Secretary</span></li>
-            <li><span>Cory G., Army veteran</span><span>Executive Director and Treasurer</span></li>
           </ul>
         </div>
 
         <div class="card">
           <h2>Check us out</h2>
-          <ul role="list">
-            <li>A 501(c)(3) charity since April 2026. EIN 41-5275144.</li>
-            <li>Registered with the Tennessee Secretary of State, No. CO54883.</li>
-            <li><a href="https://app.candid.org/profile/16598268/worth-their-weight-41-5275144/?pkId=8476c21c-5868-432a-b8cc-08addee3e0a6" target="_blank" rel="noopener">See our Candid profile</a></li>
-            <li>Mail: 831 Chestnut St PMB 1333, Chattanooga, TN 37402</li>
-            <li><a href="https://www.instagram.com/wtwvets" target="_blank" rel="noopener">Instagram: @wtwvets</a></li>
-            <li><a href="https://www.facebook.com/people/Worth-Their-Weight/61574304388792/" target="_blank" rel="noopener">Facebook: Worth Their Weight</a></li>
+          <ul role="list" class="plain-list">
+            <li><span>501(c)(3) since</span><span>April 2026</span></li>
+            <li><span>EIN</span><span>41-5275144</span></li>
+            <li><span>Tennessee Secretary of State</span><span>No. CO54883</span></li>
+            <li><span>Mail</span><span>831 Chestnut St PMB 1333, Chattanooga, TN 37402</span></li>
           </ul>
+          <div class="row" style="margin-top: 1rem;">
+            <a class="btn btn--line" href="https://app.candid.org/profile/16598268/worth-their-weight-41-5275144/?pkId=8476c21c-5868-432a-b8cc-08addee3e0a6" target="_blank" rel="noopener">Candid profile</a>
+            <a class="btn btn--line" href="https://www.instagram.com/wtwvets" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn--line" href="https://www.facebook.com/people/Worth-Their-Weight/61574304388792/" target="_blank" rel="noopener">Facebook</a>
+          </div>
         </div>
 
         <p>Questions? Call or text <a href="tel:8339898387">833-989-8387</a>, or email <a href="mailto:help@wtwvets.org">help@wtwvets.org</a>.</p>

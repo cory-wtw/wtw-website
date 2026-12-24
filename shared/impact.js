@@ -20,6 +20,7 @@
 //     below it, for a number that would make no sense as "$0" mid-sentence.
 //   data-impact-times="12" → multiplies the number before showing it, e.g. a
 //     monthly benefit total shown as a yearly one.
+//   Derived key: "wins" = claimsWon + otherWins.
 //   data-format="dec1" → one decimal, e.g. 91.7 (the markup adds the % sign).
 //   data-format="cents" → whole cents, rounded down so we never round up to
 //     a goal we haven't hit, e.g. 93.4 → 93¢.
@@ -59,6 +60,7 @@
   fetch('/api/impact', { headers: { Accept: 'application/json' } })
     .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
     .then(function (data) {
+      if (typeof data.claimsWon === 'number' && typeof data.otherWins === 'number') data.wins = data.claimsWon + data.otherWins;
       nodes.forEach(function (el) {
         var value = get(data, el.getAttribute('data-impact'));
         var min = el.getAttribute('data-impact-min');
