@@ -30,6 +30,21 @@
     .about .card ul li:last-child { border-bottom: 0; }
     .about .card ul li span:last-child { color: var(--muted); }
     .about-nums { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+    .goal-card { display: grid; gap: 1.1rem; }
+    .goal-card h2 { margin-bottom: 0; }
+    .goal-big { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .goal-big .stat-value { font-size: clamp(3.5rem, 16vw, 5rem); line-height: 1; }
+    .goal-big p { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; max-width: 16ch; }
+    .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: min(100%, 340px); }
+    .cents span { aspect-ratio: 1; border-radius: 3px; background: var(--sand); border: 2px solid #b9ae8c; }
+    .cents span.on { background: #bb8525; border-color: #bb8525; }
+    .cents span.goal { background: var(--sand); border: 2px dashed var(--ink); }
+    .cents-key { list-style: none; display: grid; gap: 0.5rem; font-size: 1.1rem; }
+    .about .card .cents-key li { display: flex; justify-content: flex-start; flex-wrap: nowrap; align-items: center; gap: 0.6rem; border-bottom: 0; padding: 0; }
+    .cents-key i { width: 1.1rem; height: 1.1rem; border-radius: 3px; flex: none; }
+    .cents-key .k-on { background: #bb8525; }
+    .cents-key .k-goal { background: var(--sand); border: 2px dashed var(--ink); }
+    .cents-key .k-rest { background: var(--sand); border: 2px solid #b9ae8c; }
   </style>
 </head>
 <body>
@@ -53,6 +68,23 @@
             <div class="card stat"><span class="stat-value">15</span><span class="stat-label">connected to help</span></div>
             <div class="card stat"><span class="stat-value">9</span><span class="stat-label">care packs handed out (counting since Dec 2)</span></div>
           </div>
+        </div>
+
+        <div class="card goal-card" id="open-books" data-impact-ready="recent.programPct" hidden>
+          <h2>Where the money goes</h2>
+          <p style="margin: 0;">Live from our books. We'd rather show you where we really are than make a promise you can't check.</p>
+          <div class="goal-big">
+            <span class="stat-value accent" data-impact="recent.programPct" data-format="cents">0¢</span>
+            <p>of every dollar went to finding and helping veterans.</p>
+          </div>
+          <div class="cents" role="img" data-impact-grid="recent.programPct" data-impact-grid-goal="95" aria-label="Share of every dollar that went to finding and helping veterans, compared with our 95 cent goal"></div>
+          <ul class="cents-key">
+            <li><i class="k-on" aria-hidden="true"></i>Went to veterans</li>
+            <li><i class="k-rest" aria-hidden="true"></i>Insurance, filing fees and accounting</li>
+            <li data-impact-grid-togo><i class="k-goal" aria-hidden="true"></i>Overhead we're cutting to reach our goal of 95¢</li>
+          </ul>
+          <p class="fine">Each square is one cent of every dollar we spent over the last 6 months (<span data-impact-range="recent"></span>).</p>
+          <p class="fine">For comparison, <a href="https://www.charitywatch.org/our-charity-rating-process" target="_blank" rel="noopener">CharityWatch</a>, a charity watchdog, looks for at least 75% going to programs, among other tests, before it calls a charity highly efficient. CharityWatch has not rated us.</p>
         </div>
 
         <div class="card">
@@ -83,5 +115,6 @@
 
   <div data-include="footer"></div>
   <script src="/shared/include.js"></script>
+  <script src="/shared/impact.js"></script>
 </body>
 </html>
