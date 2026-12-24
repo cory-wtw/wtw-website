@@ -21,6 +21,13 @@
 //   data-impact-times="12" → multiplies the number before showing it, e.g. a
 //     monthly benefit total shown as a yearly one.
 //   data-format="dec1" → one decimal, e.g. 91.7 (the markup adds the % sign).
+//   data-format="cents" → a percent rounded down to whole cents of a dollar,
+//     e.g. 93.3 → 93 (the markup adds the ¢ sign).
+//   data-impact-cents="recent.programPct" data-goal="95" → fills an empty box
+//     with 100 squares, one per cent of a dollar; that many are marked "on"
+//     and the goal square gets an outline.
+//   data-impact-split="recent" data-part="program|other" → that block's
+//     spending split into dollars to programs and dollars to everything else.
 (function () {
   var nodes = document.querySelectorAll('[data-impact]');
   var ready = document.querySelectorAll('[data-impact-ready]');
@@ -35,6 +42,7 @@
     if (kind === 'usd-compact') return usdCompact.format(value);
     if (kind === 'pct') return Math.round(value) + '%';
     if (kind === 'dec1') return value.toFixed(1);
+    if (kind === 'cents') return String(Math.floor(value));
     return num.format(value);
   }
 
@@ -81,6 +89,24 @@
           pct = (pct / max) * 100;
         }
         el.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      });
+      document.querySelectorAll('[data-impact-cents]').forEach(function (el) {
+        var pct = get(data, el.getAttribute('data-impact-cents'));
+        if (typeof pct !== 'number') return;
+        var on = Math.max(0, Math.min(100, Math.floor(pct)));
+        var goal = Number(el.getAttribute('data-goal')) || 0;
+        var html = '';
+        for (var i = 1; i <= 100; i++) {
+          html += '<span class="' + (i <= on ? 'on' : '') + (i === goal ? ' goal' : '') + '"></span>';
+        }
+        el.innerHTML = html;
+        el.setAttribute('aria-label', on + ' of every 100 cents went to veterans' + (goal ? '. Our goal is ' + goal + ' cents.' : '.'));
+      });
+      document.querySelectorAll('[data-impact-split]').forEach(function (el) {
+        var block = get(data, el.getAttribute('data-impact-split'));
+        if (!block || typeof block.spent !== 'number' || typeof block.programPct !== 'number') return;
+        var program = Math.round(block.spent * block.programPct / 100);
+        el.textContent = usd.format(el.getAttribute('data-part') === 'other' ? block.spent - program : program);
       });
       var shown = false;
       ready.forEach(function (el) {
