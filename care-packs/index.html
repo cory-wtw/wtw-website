@@ -44,15 +44,15 @@
     .goal-big .stat-value { font-size: clamp(3.5rem, 16vw, 5rem); line-height: 1; }
     .goal-big p { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; max-width: 16ch; }
     .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: min(100%, 340px); }
-    .cents span { aspect-ratio: 1; border-radius: 3px; background: var(--sand); border: 2px solid var(--line); }
-    .cents span.on { background: var(--gold); border-color: var(--gold); }
-    .cents span.goal { background: transparent; border: 2px dashed var(--ink); }
+    .cents span { aspect-ratio: 1; border-radius: 3px; background: var(--sand); border: 2px solid #b9ae8c; }
+    .cents span.on { background: #bb8525; border-color: #bb8525; }
+    .cents span.goal { background: var(--sand); border: 2px dashed var(--ink); }
     .cents-key { list-style: none; display: grid; gap: 0.5rem; font-size: 1.1rem; }
     .cents-key li { display: flex; align-items: center; gap: 0.6rem; }
     .cents-key i { width: 1.1rem; height: 1.1rem; border-radius: 3px; flex: none; }
-    .cents-key .k-on { background: var(--gold); }
-    .cents-key .k-goal { border: 2px dashed var(--ink); }
-    .cents-key .k-rest { background: var(--sand); border: 2px solid var(--line); }
+    .cents-key .k-on { background: #bb8525; }
+    .cents-key .k-goal { background: var(--sand); border: 2px dashed var(--ink); }
+    .cents-key .k-rest { background: var(--sand); border: 2px solid #b9ae8c; }
   </style>
 </head>
 <body>
@@ -137,8 +137,8 @@
           <div class="cents" role="img" data-impact-grid="recent.programPct" data-impact-grid-goal="95" aria-label="Share of every dollar that went to finding and helping veterans, compared with our 95 cent goal"></div>
           <ul class="cents-key">
             <li><i class="k-on" aria-hidden="true"></i>Went to veterans</li>
-            <li><i class="k-goal" aria-hidden="true"></i>Still to go to reach our goal of 95¢</li>
             <li><i class="k-rest" aria-hidden="true"></i>Insurance, filing fees and accounting</li>
+            <li data-impact-grid-togo><i class="k-goal" aria-hidden="true"></i>Overhead we're cutting to reach our goal of 95¢</li>
           </ul>
           <p class="fine">Each square is one cent of every dollar we spent over the last 6 months (<span data-impact-range="recent"></span>).</p>
           <p class="fine">For comparison, <a href="https://www.charitywatch.org/our-charity-rating-process" target="_blank" rel="noopener">CharityWatch</a>, a charity watchdog, looks for at least 75% going to programs, among other tests, before it calls a charity highly efficient. CharityWatch has not rated us.</p>

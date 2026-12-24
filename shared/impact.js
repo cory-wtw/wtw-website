@@ -26,7 +26,7 @@
 //   data-impact-grid="recent.programPct" → fills the element with 100 squares,
 //     one per cent of each dollar. Squares up to the value get .on; add
 //     data-impact-grid-goal="95" and squares between the value and the goal
-//     get .goal.
+//     get .goal. Elements with data-impact-grid-togo hide once the goal is met.
 (function () {
   var nodes = document.querySelectorAll('[data-impact]');
   var ready = document.querySelectorAll('[data-impact-ready]');
@@ -100,6 +100,7 @@
           cell.className = i < on ? 'on' : i < goal ? 'goal' : '';
           el.appendChild(cell);
         }
+        document.querySelectorAll('[data-impact-grid-togo]').forEach(function (t) { t.hidden = on >= goal; });
         el.setAttribute('aria-label', on + ' of every 100 cents went to finding and helping veterans. Our goal is ' + goal + '.');
       });
       var shown = false;
