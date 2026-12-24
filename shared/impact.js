@@ -27,6 +27,8 @@
 //     one per cent of each dollar. Squares up to the value get .on; add
 //     data-impact-grid-goal="95" and squares between the value and the goal
 //     get .goal. Elements with data-impact-grid-togo hide once the goal is met.
+//   data-impact-split="recent" data-part="program|other" → that block's
+//     spending in dollars to programs, or to everything else.
 (function () {
   var nodes = document.querySelectorAll('[data-impact]');
   var ready = document.querySelectorAll('[data-impact-ready]');
@@ -102,6 +104,16 @@
         }
         document.querySelectorAll('[data-impact-grid-togo]').forEach(function (t) { t.hidden = on >= goal; });
         el.setAttribute('aria-label', on + ' of every 100 cents went to finding and helping veterans. Our goal is ' + goal + '.');
+      });
+      document.querySelectorAll('[data-impact-split]').forEach(function (el) {
+        var block = get(data, el.getAttribute('data-impact-split'));
+        if (!block || typeof block.spent !== 'number' || typeof block.programPct !== 'number') {
+          var box = el.closest('[data-impact-box]');
+          if (box) box.hidden = true;
+          return;
+        }
+        var program = Math.round(block.spent * block.programPct / 100);
+        el.textContent = usd.format(el.getAttribute('data-part') === 'other' ? block.spent - program : program);
       });
       var shown = false;
       ready.forEach(function (el) {
