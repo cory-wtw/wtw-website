@@ -22,9 +22,9 @@
 
   <style>
     .about { display: grid; gap: 1.5rem; max-width: 40rem; }
-    .about h1 { margin-top: 0.75rem; }
+    .about h1 { margin: 0 0 0.75rem; }
     .about h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.5rem; }
-    .about p, .about li { font-size: 1.15rem; }
+    .about p:not(.lead), .about li { font-size: 1.15rem; }
     .about ul { list-style: none; display: grid; gap: 0.4rem; }
     .about .card .plain-list li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px dashed var(--line); padding: 0.4rem 0; }
     .about .card .plain-list li:last-child { border-bottom: 0; }
@@ -34,7 +34,7 @@
     .goal-big { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
     .goal-big .stat-value { font-size: clamp(3.5rem, 16vw, 5rem); line-height: 1; }
     .goal-big p { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; max-width: 16ch; }
-    .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: min(100%, 340px); }
+    .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: min(100%, 440px); }
     .cents span { aspect-ratio: 1; border-radius: 3px; background: var(--sand); border: 2px solid #b9ae8c; }
     .cents span.on { background: #bb8525; border-color: #bb8525; }
     .cents span.goal { background: var(--sand); border: 2px dashed var(--ink); }
@@ -61,7 +61,6 @@
     <section class="section">
       <div class="wrap about">
         <div>
-          <span class="pill">About</span>
           <h1>Who we are</h1>
           <p class="lead" style="color: var(--ink);">We find veterans the system missed and connect them and their families to the right help. Founded by an Army veteran in Chattanooga, TN.</p>
         </div>
