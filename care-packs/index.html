@@ -39,20 +39,6 @@
     .postcard-small { font-size: 0.9rem; font-weight: 600; }
     .postcard-note { font-size: 0.95rem; font-weight: 700; }
     .postcard-pass { border-top: 2px solid #1D1912; padding-top: 8px; font-size: 0.95rem; font-weight: 700; }
-    .goal-card { display: grid; gap: 1.1rem; }
-    .goal-big { font-size: clamp(1.25rem, 3vw, 1.5rem); line-height: 1.3; }
-    .goal-big .stat-value { display: inline; font-size: clamp(2.4rem, 7vw, 3.2rem); }
-    .cents-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; max-width: 22rem; }
-    .cents-grid span { aspect-ratio: 1; border-radius: 3px; background: var(--sand); border: 1px solid #b9b09a; }
-    .cents-grid span.on { background: var(--deep-gold); border-color: var(--deep-gold); }
-    .cents-grid span.goal { outline: 3px solid var(--ink); outline-offset: 1px; }
-    .cents-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 1rem; color: var(--muted); }
-    .cents-key i { display: inline-block; width: 1em; height: 1em; border-radius: 3px; vertical-align: -0.15em; margin-right: 0.35em; }
-    .cents-key .k-on { background: var(--deep-gold); }
-    .cents-key .k-off { background: var(--sand); border: 1px solid #b9b09a; }
-    .cents-key .k-goal { outline: 3px solid var(--ink); outline-offset: -3px; }
-    .split-list { list-style: none; display: grid; gap: 0.35rem; font-size: 1.05rem; }
-    .split-list strong { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
@@ -122,31 +108,6 @@
       </div>
     </section>
 
-    <section id="transparency" class="section" data-impact-ready="recent.programPct" hidden>
-      <div class="wrap split">
-        <div class="section-head">
-          <span class="eyebrow">Open books</span>
-          <h2>Where your money goes, live from our books.</h2>
-          <p class="lead">We'd rather show you exactly where we are than make a promise you can't check.</p>
-        </div>
-        <div class="card goal-card">
-          <p class="goal-big"><span class="stat-value accent"><span data-impact="recent.programPct" data-format="cents">0</span>&cent;</span> of every dollar we spent went straight to finding and helping veterans.</p>
-          <div class="cents-grid" data-impact-cents="recent.programPct" data-goal="95" role="img" aria-label="Out of every 100 cents, how many went to veterans, compared with our goal of 95 cents"></div>
-          <div class="cents-key">
-            <span><i class="k-on"></i>Finding and helping veterans</span>
-            <span><i class="k-off"></i>Other costs</span>
-            <span><i class="k-goal"></i>Our goal: 95&cent;</span>
-          </div>
-          <ul class="split-list" data-impact-box>
-            <li><strong data-impact-split="recent" data-part="program">$0</strong> to finding and helping veterans</li>
-            <li><strong data-impact-split="recent" data-part="other">$0</strong> to other costs, like insurance, filing fees, and accounting</li>
-          </ul>
-          <p class="fine">From our books for the last 6 months (<span data-impact-range="recent"></span>). Each square is one cent of every dollar we spent. The outlined square marks our goal of 95&cent;.</p>
-          <p class="fine">For comparison, <a href="https://www.charitywatch.org/our-charity-rating-process" target="_blank" rel="noopener">CharityWatch</a>, a charity watchdog, looks for at least 75% going to programs, among other tests, before it calls a charity highly efficient. CharityWatch has not rated us.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="section section--sand">
       <div class="wrap">
         <div class="section-head reveal">
@@ -176,6 +137,5 @@
 
   <div data-include="footer"></div>
   <script src="/shared/include.js"></script>
-  <script src="/shared/impact.js"></script>
 </body>
 </html>

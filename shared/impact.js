@@ -21,13 +21,14 @@
 //   data-impact-times="12" → multiplies the number before showing it, e.g. a
 //     monthly benefit total shown as a yearly one.
 //   data-format="dec1" → one decimal, e.g. 91.7 (the markup adds the % sign).
-//   data-format="cents" → a percent rounded down to whole cents of a dollar,
-//     e.g. 93.3 → 93 (the markup adds the ¢ sign).
-//   data-impact-cents="recent.programPct" data-goal="95" → fills an empty box
-//     with 100 squares, one per cent of a dollar; that many are marked "on"
-//     and the goal square gets an outline.
+//   data-format="cents" → whole cents, rounded down so we never round up to
+//     a goal we haven't hit, e.g. 93.4 → 93¢.
+//   data-impact-grid="recent.programPct" → fills the element with 100 squares,
+//     one per cent of each dollar. Squares up to the value get .on; add
+//     data-impact-grid-goal="95" and squares between the value and the goal
+//     get .goal. Elements with data-impact-grid-togo hide once the goal is met.
 //   data-impact-split="recent" data-part="program|other" → that block's
-//     spending split into dollars to programs and dollars to everything else.
+//     spending in dollars to programs, or to everything else.
 (function () {
   var nodes = document.querySelectorAll('[data-impact]');
   var ready = document.querySelectorAll('[data-impact-ready]');
@@ -42,7 +43,7 @@
     if (kind === 'usd-compact') return usdCompact.format(value);
     if (kind === 'pct') return Math.round(value) + '%';
     if (kind === 'dec1') return value.toFixed(1);
-    if (kind === 'cents') return String(Math.floor(value));
+    if (kind === 'cents') return Math.floor(value) + '¢';
     return num.format(value);
   }
 
@@ -90,17 +91,19 @@
         }
         el.style.width = Math.max(0, Math.min(100, pct)) + '%';
       });
-      document.querySelectorAll('[data-impact-cents]').forEach(function (el) {
-        var pct = get(data, el.getAttribute('data-impact-cents'));
+      document.querySelectorAll('[data-impact-grid]').forEach(function (el) {
+        var pct = get(data, el.getAttribute('data-impact-grid'));
         if (typeof pct !== 'number') return;
-        var on = Math.max(0, Math.min(100, Math.floor(pct)));
-        var goal = Number(el.getAttribute('data-goal')) || 0;
-        var html = '';
-        for (var i = 1; i <= 100; i++) {
-          html += '<span class="' + (i <= on ? 'on' : '') + (i === goal ? ' goal' : '') + '"></span>';
+        var on = Math.floor(Math.max(0, Math.min(100, pct)));
+        var goal = Number(el.getAttribute('data-impact-grid-goal')) || 0;
+        el.textContent = '';
+        for (var i = 0; i < 100; i++) {
+          var cell = document.createElement('span');
+          cell.className = i < on ? 'on' : i < goal ? 'goal' : '';
+          el.appendChild(cell);
         }
-        el.innerHTML = html;
-        el.setAttribute('aria-label', on + ' of every 100 cents we spent went to finding and helping veterans' + (goal ? '. Our goal is ' + goal + ' cents.' : '.'));
+        document.querySelectorAll('[data-impact-grid-togo]').forEach(function (t) { t.hidden = on >= goal; });
+        el.setAttribute('aria-label', on + ' of every 100 cents went to finding and helping veterans. Our goal is ' + goal + '.');
       });
       document.querySelectorAll('[data-impact-split]').forEach(function (el) {
         var block = get(data, el.getAttribute('data-impact-split'));
