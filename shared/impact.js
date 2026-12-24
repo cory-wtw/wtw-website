@@ -100,11 +100,15 @@
           html += '<span class="' + (i <= on ? 'on' : '') + (i === goal ? ' goal' : '') + '"></span>';
         }
         el.innerHTML = html;
-        el.setAttribute('aria-label', on + ' of every 100 cents went to veterans' + (goal ? '. Our goal is ' + goal + ' cents.' : '.'));
+        el.setAttribute('aria-label', on + ' of every 100 cents we spent went to finding and helping veterans' + (goal ? '. Our goal is ' + goal + ' cents.' : '.'));
       });
       document.querySelectorAll('[data-impact-split]').forEach(function (el) {
         var block = get(data, el.getAttribute('data-impact-split'));
-        if (!block || typeof block.spent !== 'number' || typeof block.programPct !== 'number') return;
+        if (!block || typeof block.spent !== 'number' || typeof block.programPct !== 'number') {
+          var box = el.closest('[data-impact-box]');
+          if (box) box.hidden = true;
+          return;
+        }
         var program = Math.round(block.spent * block.programPct / 100);
         el.textContent = usd.format(el.getAttribute('data-part') === 'other' ? block.spent - program : program);
       });
