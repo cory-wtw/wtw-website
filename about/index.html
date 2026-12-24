@@ -34,11 +34,12 @@
     .goal-big { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
     .goal-big .stat-value { font-size: clamp(3.5rem, 16vw, 5rem); line-height: 1; }
     .goal-big p { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; max-width: 16ch; }
-    .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; width: min(100%, 440px); }
+    .cents-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; }
+    .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; flex: 0 1 260px; min-width: 200px; }
     .cents span { aspect-ratio: 1; border-radius: 3px; background: var(--sand); border: 2px solid #b9ae8c; }
     .cents span.on { background: #bb8525; border-color: #bb8525; }
     .cents span.goal { background: var(--sand); border: 2px dashed var(--ink); }
-    .cents-key { list-style: none; display: grid; gap: 0.5rem; font-size: 1.1rem; }
+    .cents-key { flex: 1 1 14rem; list-style: none; display: grid; gap: 0.5rem; font-size: 1.1rem; }
     .cents-key li { display: flex; align-items: center; gap: 0.6rem; }
     .cents-key i { width: 1.1rem; height: 1.1rem; border-radius: 3px; flex: none; }
     .cents-key .k-on { background: #bb8525; }
@@ -95,12 +96,14 @@
             <span class="stat-value accent" data-impact="recent.programPct" data-format="cents">0¢</span>
             <p>of every dollar went to finding and helping veterans.</p>
           </div>
+          <div class="cents-wrap">
           <div class="cents" role="img" data-impact-grid="recent.programPct" data-impact-grid-goal="95" aria-label="Share of every dollar that went to finding and helping veterans, compared with our 95 cent goal"></div>
           <ul class="cents-key">
             <li><i class="k-on" aria-hidden="true"></i><span><strong data-impact-split="recent" data-part="program">$0</strong> finding and helping veterans</span></li>
             <li><i class="k-rest" aria-hidden="true"></i><span><strong data-impact-split="recent" data-part="other">$0</strong> insurance, filing fees and accounting</span></li>
             <li data-impact-grid-togo><i class="k-goal" aria-hidden="true"></i><span>Overhead we're cutting to reach 95¢</span></li>
           </ul>
+          </div>
           <p class="fine">Live from our books, last 6 months (<span data-impact-range="recent"></span>). Our executive director and board take no pay. <a href="https://www.charitywatch.org/our-charity-rating-process" target="_blank" rel="noopener">CharityWatch</a> looks for at least 75%. It has not rated us.</p>
         </div>
 
