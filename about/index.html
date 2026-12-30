@@ -53,6 +53,10 @@
     .funnel-label strong { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
     .funnel-track { height: 22px; border-radius: 6px; background: var(--sand); border: 1px solid #b9ae8c; overflow: hidden; }
     .funnel-fill { height: 100%; background: #bb8525; transition: width 1s ease; }
+    .steps-low { list-style: none; counter-reset: low; display: grid; gap: 1.1rem; margin-top: 1rem; }
+    .steps-low li { counter-increment: low; display: flex; align-items: center; gap: 1rem; line-height: 1.3; }
+    .steps-low li::before { content: counter(low); flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #d2a63c; color: #1d1912; font-size: 28px; font-weight: 900; }
+    .steps-low strong { display: block; font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
   </style>
 </head>
 <body>
@@ -110,13 +114,12 @@
 
         <div class="card">
           <h2>How we keep costs low</h2>
-          <ul role="list" class="plain-list">
-            <li>We're volunteer-led, and our executive director doesn't take a paycheck.</li>
-            <li>We build our own software, with help from AI.</li>
-            <li>Companies like Slack and Google give charities generous discounts, and we use them.</li>
-            <li>We work from home, so there's no office rent.</li>
-          </ul>
-          <p style="margin-top: 0.75rem;">That leaves more of every dollar for finding veterans and connecting them to help.</p>
+          <ol role="list" class="steps-low">
+            <li><span><strong>Volunteer-led</strong>Our executive director takes no pay</span></li>
+            <li><span><strong>We build our own software</strong>With help from AI</span></li>
+            <li><span><strong>Charity discounts</strong>From companies like Slack and Google</span></li>
+            <li><span><strong>No office rent</strong>We work from home</span></li>
+          </ol>
         </div>
 
         <div class="card">
