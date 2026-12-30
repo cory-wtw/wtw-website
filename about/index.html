@@ -26,9 +26,10 @@
     .about h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.5rem; }
     .about p:not(.lead), .about li { font-size: 1.15rem; }
     .about ul { list-style: none; display: grid; gap: 0.4rem; }
-    .about .card .plain-list li { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px dashed var(--line); padding: 0.4rem 0; }
+    .about .card .plain-list li { display: flex; justify-content: space-between; align-items: center; gap: 0 1rem; flex-wrap: wrap; border-bottom: 1px dashed var(--line); padding: 0.4rem 0; }
     .about .card .plain-list li:last-child { border-bottom: 0; }
     .about .card .plain-list li span:last-child { color: var(--muted); }
+    .about .card .plain-list li a { display: inline-flex; align-items: center; min-height: 44px; }
     .goal-card { display: grid; gap: 1.1rem; }
     .goal-card h2 { margin-bottom: 0; }
     .goal-big { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; }
@@ -46,8 +47,6 @@
     .cents-key .k-on { background: #bb8525; }
     .cents-key .k-goal { background: var(--sand); border: 2px dashed var(--ink); }
     .cents-key .k-rest { background: var(--sand); border: 2px solid #b9ae8c; }
-    .about .badges { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .badges li { background: var(--gold-wash); color: var(--gold-text); font-weight: 800; font-size: 1.05rem; padding: 0.45rem 0.9rem; border-radius: 999px; }
     .funnel { display: grid; gap: 1.1rem; margin-top: 0.75rem; }
     .funnel-label { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.35rem; }
     .funnel-label strong { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -69,13 +68,8 @@
         <div>
           <h1>Who we are</h1>
           <p class="lead" style="color: var(--ink);">We find veterans the system missed and connect them and their families to the right help. Founded by an Army veteran in Chattanooga, TN.</p>
+          <p style="margin-top: 0.75rem; text-wrap: balance;"><strong>Always free. A <span style="white-space: nowrap;">volunteer-led</span> 501(c)(3) charity.</strong></p>
         </div>
-
-        <ul class="badges" role="list">
-          <li>Free, always</li>
-          <li>Volunteer-led</li>
-          <li>501(c)(3) charity</li>
-        </ul>
 
         <div class="card">
           <h2>So far</h2>
@@ -134,11 +128,12 @@
         <div class="card">
           <h2>Check us out</h2>
           <ul role="list" class="plain-list">
-            <li><span>501(c)(3) since</span><span>April 2026</span></li>
-            <li><span>EIN</span><span>41-5275144</span></li>
-            <li><span>Tennessee Secretary of State</span><span>No. CO54883</span></li>
+            <li><span>501(c)(3) since</span><span><a href="https://projects.propublica.org/nonprofits/organizations/415275144" target="_blank" rel="noopener">April 2026, on ProPublica</a></span></li>
+            <li><span>EIN</span><span><a href="https://apps.irs.gov/app/eos/" target="_blank" rel="noopener">41-5275144, on IRS.gov</a></span></li>
+            <li><span>Tennessee Secretary of State</span><span><a href="https://sos.tn.gov/charities/services/charitable-entity-search" target="_blank" rel="noopener">No. CO54883, on TN.gov</a></span></li>
             <li><span>Mail</span><span>831 Chestnut St PMB 1333, Chattanooga, TN 37402</span></li>
           </ul>
+          <p class="fine" style="margin-top: 0.75rem;">IRS.gov and TN.gov open a search page. Look for "Worth Their Weight."</p>
           <div class="row" style="margin-top: 1rem;">
             <a class="btn btn--line" href="https://app.candid.org/profile/16598268/worth-their-weight-41-5275144/?pkId=8476c21c-5868-432a-b8cc-08addee3e0a6" target="_blank" rel="noopener">Candid profile</a>
             <a class="btn btn--line" href="https://www.instagram.com/wtwvets" target="_blank" rel="noopener">Instagram</a>
