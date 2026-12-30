@@ -269,25 +269,20 @@ input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--deep-gol
 }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--ink); color: var(--cream); padding-block: 3.5rem 2.5rem; }
-.footer-top { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-.footer-brand .brand { color: var(--cream); }
-.footer-brand .brand-mark { background: rgb(243 243 230 / 0.08); }
-.footer-brand p { margin-top: 0.8rem; color: var(--on-ink-muted); font-size: 1rem; max-width: 22rem; }
-.footer-col h4 { font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 0.8rem; }
-.footer-col ul { list-style: none; display: grid; gap: 0.15rem; }
-.footer-col a { display: inline-flex; min-height: 44px; align-items: center; color: var(--cream); text-decoration: none; font-size: 1.05rem; }
-.footer-col a:hover { color: var(--gold-light); }
-.footer-phone { font-size: 1.35rem; font-weight: 800; color: var(--gold-light) !important; }
-.social { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
-.social a { color: var(--cream); width: 44px; height: 44px; border-radius: 12px; background: rgb(243 243 230 / 0.08); display: inline-flex; align-items: center; justify-content: center; }
-.social a:hover { background: rgb(243 243 230 / 0.16); }
-.social svg { width: 20px; height: 20px; }
-.footer-seal { display: inline-block; margin-top: 0.75rem; padding: 0.5rem 0; font-size: 1rem; color: var(--on-ink-muted); text-decoration: underline; }
-.footer-legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid rgb(243 243 230 / 0.12); font-size: 1rem; line-height: 1.6; color: var(--on-ink-muted); display: grid; gap: 0.75rem; }
-.footer-legal p { max-width: 72ch; }
-.footer-legal a { color: var(--on-ink-muted); }
-.footer-legal strong { color: var(--cream); }
+.site-footer { background: var(--sand); border-top: 1px solid var(--line); padding-block: 2rem; text-align: center; }
+.footer-free { font-size: 1.2rem; font-weight: 800; }
+.footer-contact, .footer-links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 2rem; }
+.footer-contact { margin-top: 0.5rem; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 48px; color: var(--ink); font-size: 1.05rem; }
+.site-footer a:hover { color: var(--deep-gold); }
+.footer-contact a { font-weight: 700; }
+.footer-legal { margin: 1rem auto 0; padding-top: 1.25rem; border-top: 1px solid var(--line); max-width: 76ch; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+@media (max-width: 700px) {
+  /* The sticky Call bar already shows the number on phones. */
+  .footer-call { display: none; }
+  .footer-contact { flex-direction: column; }
+  .footer-links { column-gap: 1.5rem; max-width: 18rem; margin-inline: auto; }
+}
 
 /* A plain box for trust and safety lines: always plain type, never small. */
 .trust { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 1rem 1.15rem; font-size: 1.1rem; line-height: 1.5; color: var(--ink); text-align: left; }
