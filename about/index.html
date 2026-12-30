@@ -31,9 +31,9 @@
     .about .card .plain-list li span:last-child { color: var(--muted); }
     .goal-card { display: grid; gap: 1.1rem; }
     .goal-card h2 { margin-bottom: 0; }
-    .goal-big { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+    .goal-big { display: flex; align-items: center; gap: 0.5rem 1rem; flex-wrap: wrap; }
     .goal-big .stat-value { font-size: clamp(3.5rem, 16vw, 5rem); line-height: 1; }
-    .goal-big p { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; max-width: 16ch; }
+    .goal-big p { margin: 0; font-size: 1.25rem; line-height: 1.25; font-weight: 700; flex: 1 1 9rem; text-wrap: balance; }
     .cents-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; }
     .cents { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; flex: 1 1 240px; max-width: 320px; }
     @media (max-width: 640px) { .cents { flex-basis: 100%; max-width: none; } }
@@ -54,7 +54,7 @@
     .funnel-track { height: 22px; border-radius: 6px; background: var(--sand); border: 1px solid #b9ae8c; overflow: hidden; }
     .funnel-fill { height: 100%; background: #bb8525; transition: width 1s ease; }
     .steps-low { list-style: none; counter-reset: low; display: grid; gap: 1.1rem; margin-top: 1rem; }
-    .steps-low li { counter-increment: low; display: flex; align-items: center; gap: 1rem; line-height: 1.3; }
+    .steps-low li { counter-increment: low; display: flex; align-items: center; gap: 1rem; line-height: 1.3; text-wrap: balance; }
     .steps-low li::before { content: counter(low); flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: #d2a63c; color: #1d1912; font-size: 28px; font-weight: 900; }
     .steps-low strong { display: block; font-size: 1.4rem; font-weight: 800; line-height: 1.2; }
   </style>
