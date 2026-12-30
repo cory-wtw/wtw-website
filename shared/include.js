@@ -38,16 +38,23 @@
     var toggle = document.querySelector('.nav-toggle');
     var menu = document.getElementById('nav-menu');
     if (!toggle || !menu) return;
+    var label = toggle.querySelector('span');
+    var icon = toggle.querySelector('path');
+    var menuIcon = icon.getAttribute('d');
 
     function closeMenu() {
       menu.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Open menu');
+      label.textContent = 'Menu';
+      icon.setAttribute('d', menuIcon);
     }
     function openMenu() {
       menu.classList.add('open');
       toggle.setAttribute('aria-expanded', 'true');
       toggle.setAttribute('aria-label', 'Close menu');
+      label.textContent = 'Close';
+      icon.setAttribute('d', 'M6 6l12 12M18 6L6 18');
     }
 
     toggle.addEventListener('click', function () {
